@@ -24,7 +24,7 @@ const AICopilot = () => {
   const sendMessage = async () => {
     if (!input.trim() || loading) return;
 
-    const userMessage = { role: 'user', content: input };
+    const userMessage = { id: `u-${Date.now()}-${Math.random()}`, role: 'user', content: input };
     setMessages(prev => [...prev, userMessage]);
     setInput('');
     setLoading(true);
@@ -37,12 +37,17 @@ const AICopilot = () => {
       });
 
       setMessages(prev => [...prev, {
+        id: `a-${Date.now()}-${Math.random()}`,
         role: 'assistant',
         content: response.data.content,
       }]);
     } catch (error) {
-      console.error('Chat failed:', error);
+      if (process.env.NODE_ENV === 'development') {
+        // eslint-disable-next-line no-console
+        console.error('Chat failed:', error);
+      }
       setMessages(prev => [...prev, {
+        id: `a-err-${Date.now()}-${Math.random()}`,
         role: 'assistant',
         content: 'I apologize, but I encountered an error. Please try again.',
       }]);
@@ -150,9 +155,9 @@ const AICopilot = () => {
                     </div>
                   )}
                   
-                  {messages.map((msg, i) => (
+                  {messages.map((msg) => (
                     <div
-                      key={i}
+                      key={msg.id}
                       className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                     >
                       <div

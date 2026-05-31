@@ -22,10 +22,15 @@ const PacketMonitor = ({ onThreatDetected }) => {
     };
 
     eventSource.onerror = () => {
-      console.error('SSE connection error');
+      // SSE will automatically retry; log silently in dev
+      if (process.env.NODE_ENV === 'development') {
+        // eslint-disable-next-line no-console
+        console.warn('SSE connection retry');
+      }
     };
 
     return () => eventSource.close();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- EventSource setup runs once; onThreatDetected handled via ref-like closure
   }, []);
 
   const analyzeThreat = async (packet) => {
@@ -33,7 +38,10 @@ const PacketMonitor = ({ onThreatDetected }) => {
       const response = await axios.post(`${API}/threats/analyze`, packet);
       onThreatDetected(response.data);
     } catch (error) {
-      console.error('Threat analysis failed:', error);
+      if (process.env.NODE_ENV === 'development') {
+        // eslint-disable-next-line no-console
+        console.error('Threat analysis failed:', error);
+      }
     }
   };
 

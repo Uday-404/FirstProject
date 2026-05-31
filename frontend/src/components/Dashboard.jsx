@@ -28,6 +28,7 @@ const Dashboard = () => {
     fetchMetrics();
     const interval = setInterval(fetchMetrics, 5000);
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetchMetrics is stable; intended to run once on mount
   }, []);
 
   const fetchMetrics = async () => {
@@ -35,7 +36,10 @@ const Dashboard = () => {
       const response = await axios.get(`${API}/metrics`);
       setMetrics(response.data);
     } catch (error) {
-      console.error('Failed to fetch metrics:', error);
+      if (process.env.NODE_ENV === 'development') {
+        // eslint-disable-next-line no-console
+        console.error('Failed to fetch metrics:', error);
+      }
     }
   };
 

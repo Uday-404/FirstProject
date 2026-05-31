@@ -23,7 +23,10 @@ const SimulationControls = ({ onSimulationChange, simulationActive }) => {
       await axios.post(`${API}/simulation/start?sim_type=${selectedType}`);
       onSimulationChange(true);
     } catch (error) {
-      console.error('Failed to start simulation:', error);
+      if (process.env.NODE_ENV === 'development') {
+        // eslint-disable-next-line no-console
+        console.error('Failed to start simulation:', error);
+      }
     } finally {
       setLoading(false);
     }
@@ -35,7 +38,10 @@ const SimulationControls = ({ onSimulationChange, simulationActive }) => {
       await axios.post(`${API}/simulation/stop`);
       onSimulationChange(false);
     } catch (error) {
-      console.error('Failed to stop simulation:', error);
+      if (process.env.NODE_ENV === 'development') {
+        // eslint-disable-next-line no-console
+        console.error('Failed to stop simulation:', error);
+      }
     } finally {
       setLoading(false);
     }

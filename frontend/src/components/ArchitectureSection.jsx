@@ -84,7 +84,7 @@ const ArchitectureSection = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-0 mb-12 border border-[#1A1A1A]">
           {stats.map((stat, i) => (
             <motion.div
-              key={i}
+              key={stat.label}
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
@@ -106,7 +106,7 @@ const ArchitectureSection = () => {
             const Icon = feature.icon;
             return (
               <motion.div
-                key={i}
+                key={feature.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}

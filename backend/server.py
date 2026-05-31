@@ -12,12 +12,22 @@ import uuid
 from datetime import datetime, timezone
 import asyncio
 import json
-import random
+import secrets
 from emergentintegrations.llm.chat import LlmChat, UserMessage
 
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
+
+# Configure logging early so it's available throughout the module
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+# Cryptographically secure RNG for security-related simulations
+_rng = secrets.SystemRandom()
 
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
@@ -115,28 +125,26 @@ PACKET_TYPES = ["SYN", "ACK", "DATA", "FIN", "RST", "GET", "POST", "QUERY"]
 
 
 def generate_ip():
-    """Generate random IP address"""
-    return f"{random.randint(10, 192)}.{random.randint(0, 255)}.{random.randint(0, 255)}.{random.randint(1, 254)}"
+    """Generate a cryptographically random IP address"""
+    return f"{_rng.randint(10, 192)}.{_rng.randint(0, 255)}.{_rng.randint(0, 255)}.{_rng.randint(1, 254)}"
 
 
 def generate_packet():
     """Generate a simulated network packet"""
-    threat_score = random.random()
+    threat_score = _rng.random()
     
     # Increase threat score during active simulation
     if simulation_state["active"]:
         threat_score = min(1.0, threat_score * simulation_state["intensity"])
     
-    is_suspicious = threat_score > 0.7
-    
     packet = {
         "id": str(uuid.uuid4()),
         "source_ip": generate_ip(),
         "dest_ip": generate_ip(),
-        "port": random.choice([22, 80, 443, 3306, 5432, 8080, 27017]),
-        "protocol": random.choice(PROTOCOLS),
-        "packet_type": random.choice(PACKET_TYPES),
-        "size": random.randint(64, 1500),
+        "port": _rng.choice([22, 80, 443, 3306, 5432, 8080, 27017]),
+        "protocol": _rng.choice(PROTOCOLS),
+        "packet_type": _rng.choice(PACKET_TYPES),
+        "size": _rng.randint(64, 1500),
         "threat_score": round(threat_score, 2),
         "timestamp": datetime.now(timezone.utc).isoformat()
     }
@@ -182,15 +190,15 @@ async def analyze_threat(packet_data: dict):
     threat_score = packet_data.get("threat_score", 0.5)
     
     if threat_score > 0.9:
-        threat_type = random.choice(["ransomware", "advanced_persistent_threat"])
+        threat_type = _rng.choice(["ransomware", "advanced_persistent_threat"])
         severity = "critical"
         confidence = 0.95
     elif threat_score > 0.7:
-        threat_type = random.choice(["ddos", "brute_force", "lateral_movement"])
+        threat_type = _rng.choice(["ddos", "brute_force", "lateral_movement"])
         severity = "high"
         confidence = 0.85
     elif threat_score > 0.5:
-        threat_type = random.choice(["phishing", "port_scan"])
+        threat_type = _rng.choice(["phishing", "port_scan"])
         severity = "medium"
         confidence = 0.70
     else:
@@ -233,12 +241,6 @@ async def analyze_threat(packet_data: dict):
 @api_router.post("/chat", response_model=ChatMessage)
 async def chat_with_ai(request: ChatRequest):
     """AI Security Copilot chat endpoint"""
-    
-    # Get chat history for context
-    history = await db.chat_messages.find(
-        {"session_id": request.session_id},
-        {"_id": 0}
-    ).sort("timestamp", 1).to_list(50)
     
     # Store user message
     user_msg = ChatMessage(
@@ -308,7 +310,7 @@ async def start_simulation(sim_type: Literal["ddos", "ransomware", "insider", "p
     """Start attack simulation"""
     simulation_state["active"] = True
     simulation_state["type"] = sim_type
-    simulation_state["intensity"] = random.uniform(1.5, 3.0)
+    simulation_state["intensity"] = _rng.uniform(1.5, 3.0)
     
     sim = AttackSimulation(
         sim_type=sim_type,
@@ -354,11 +356,11 @@ async def get_metrics():
     current = baseline
     
     if simulation_state["active"]:
-        current = int(baseline * simulation_state["intensity"] * random.uniform(2, 4))
+        current = int(baseline * simulation_state["intensity"] * _rng.uniform(2, 4))
     
     anomaly_score = min(1.0, (current - baseline) / baseline)
-    threat_confidence = anomaly_score * 0.8 if simulation_state["active"] else random.uniform(0.1, 0.3)
-    attack_probability = threat_confidence * random.uniform(0.7, 1.0)
+    threat_confidence = anomaly_score * 0.8 if simulation_state["active"] else _rng.uniform(0.1, 0.3)
+    attack_probability = threat_confidence * _rng.uniform(0.7, 1.0)
     
     return BehavioralMetrics(
         baseline_traffic=baseline,
@@ -366,8 +368,8 @@ async def get_metrics():
         anomaly_score=round(anomaly_score, 2),
         threat_confidence=round(threat_confidence, 2),
         attack_probability=round(attack_probability, 2),
-        predicted_impact_time=random.randint(5, 45) if simulation_state["active"] else random.randint(60, 300),
-        infected_nodes=random.randint(5, 25) if simulation_state["active"] else 0,
+        predicted_impact_time=_rng.randint(5, 45) if simulation_state["active"] else _rng.randint(60, 300),
+        infected_nodes=_rng.randint(5, 25) if simulation_state["active"] else 0,
         total_nodes=100
     )
 
@@ -382,13 +384,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():

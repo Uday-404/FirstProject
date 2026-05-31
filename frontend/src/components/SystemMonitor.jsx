@@ -84,7 +84,7 @@ const SystemMonitor = ({ simulationActive }) => {
                   
                   return (
                     <div
-                      key={i}
+                      key={`${metric.label}-seg-${i}`}
                       className={`flex-1 ${segColor} transition-colors duration-300`}
                     />
                   );
