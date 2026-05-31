@@ -1,0 +1,126 @@
+{
+  "theme": "dark",
+  "archetype": "4 (Swiss & High-Contrast) + Muted 7 (Tactical Cyber)",
+  "brand": {
+    "name": "GhostNet AI",
+    "tone": "Authoritative, highly technical, predictive, calm under pressure",
+    "persona": "The elite, unseen AI sentinel."
+  },
+  "typography": {
+    "heading_font": "JetBrains Mono",
+    "body_font": "IBM Plex Sans",
+    "rules": {
+      "h1": "text-4xl sm:text-5xl tracking-tighter font-medium",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-medium",
+      "h3": "text-xl sm:text-2xl tracking-tight",
+      "h4": "text-lg sm:text-xl",
+      "body": "text-sm text-zinc-400 leading-relaxed",
+      "labels": "text-xs uppercase tracking-[0.2em] text-zinc-500 font-mono"
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#050505",
+      "surface": "#0A0A0A",
+      "surface_hover": "#141414"
+    },
+    "border": {
+      "default": "#1A1A1A",
+      "focus": "#333333",
+      "grid": "#222222"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "accents": {
+      "cyan": "#00E5FF",
+      "emerald": "#10B981",
+      "alert_red": "#FF3B30",
+      "warning_amber": "#FF9F0A"
+    }
+  },
+  "surface_strategy": "Grid Borders (Technical Look). Expose the skeleton. Dashboards should utilize a border-collapse style layout where possible. Widgets have 1px solid borders (border-zinc-800 or custom #1A1A1A), no soft shadows, and flat backgrounds. Sharp corners (rounded-none) or very minimal radius (rounded-sm).",
+  "layout": {
+    "spacing_scale": "Dense and compact for dashboards. Containers should use p-4 or p-6. Grid gaps should be tight (gap-4).",
+    "grid_system": "Control Room Grid. Base grid of grid-cols-1 md:grid-cols-4 lg:grid-cols-12."
+  },
+  "components": {
+    "buttons": "Flat, sharp edges, 1px border. Hover state subtly brightens border and text. Primary CTA uses deep black background with bright Cyan 1px border and Cyan text (Tactical outline).",
+    "cards": "Cardless aesthetic. 1px borders on the right and bottom of grid items, or isolated boxes with very subtle border-zinc-900. No heavy dropshadows. Background color exact match to parent surface or slightly elevated (#0A0A0A).",
+    "charts": "Recharts with dark mode optimizations. Grid lines must be very faint (#1A1A1A). Tooltips must have blur/glassmorphism (backdrop-blur-md bg-black/80) with monospace data points.",
+    "navigation": "Top heavy technical header or left sidebar. Monospace links. 1px bottom/right border.",
+    "copilot_chat": "Floating right panel or bottom-right widget. Glassmorphism overlay (backdrop-blur-xl bg-black/60) with 1px border-zinc-800 to keep background data visible while reading.",
+    "tables": "Dense structure. text-xs or text-sm. Mono font for IPs and timestamps. Hover row highlights in #141414. Right-align numeric data."
+  },
+  "motion": {
+    "hover": "Instant or fast (150ms). No bouncy spring animations.",
+    "data_updates": "Subtle flash of background color (e.g., bg-red-500/10 fading to transparent) when new threats appear.",
+    "transitions": "Fade and slight scale (0.98 to 1)."
+  },
+  "media": {
+    "hero_background": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/2631ded7-1d26-418b-adcd-a67d8f666c4e/images/33333fe03fccacb5ad12cd10de7b81cb288127a790b2fae7f8a7be7241c8dbfe.png",
+      "description": "Abstract cybersecurity grid stream",
+      "usage": "Use as a full-bleed dark background for the hero section or top-level dashboard overview. Apply heavy black gradient overlay (bg-black/80) to ensure foreground data components are readable."
+    },
+    "threat_map": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/2631ded7-1d26-418b-adcd-a67d8f666c4e/images/e97a72200b7e90b9898eed2f124bf04d0eb97306adeb608e9bbfb1f142d76e52.png",
+      "description": "Global predictive threat heatmap",
+      "usage": "Background or image element inside the 'Attack Prediction Heatmap' widget to simulate global tracking."
+    },
+    "network_nodes": {
+      "url": "https://images.unsplash.com/photo-1737505599162-d9932323a889",
+      "description": "Abstract network nodes",
+      "usage": "Visual reference or background element for 'Attack Chain Visualization' or 'Interactive Network Graph' sections. Mask it heavily with gradients."
+    }
+  },
+  "page_sections": [
+    {
+      "name": "Top Header / Nav",
+      "features": ["System Status Indicator", "Environment Toggle", "Current Time (UTC mono)"],
+      "layout": "Sticky top, h-14, border-b border-zinc-800, flex items-center justify-between px-6."
+    },
+    {
+      "name": "Hero / System Overview",
+      "features": ["Global Risk Score (Large Type)", "Live Threat Ticker"],
+      "layout": "Top section spanning full width, displaying the primary KPI in highly legible typography."
+    },
+    {
+      "name": "Live Packet Monitoring",
+      "features": ["Scrolling terminal-like list of IPs, Ports, Protocols", "Suspicious items highlighted in Alert Red"],
+      "layout": "Tall vertical widget (col-span-3 or 4), dense table layout."
+    },
+    {
+      "name": "Attack Prediction Heatmap",
+      "features": ["World map background with glowing hotspots", "Active threat lines"],
+      "layout": "Large central widget (col-span-8), aspect-video."
+    },
+    {
+      "name": "AI Anomaly & Explainable AI",
+      "features": ["Confidence Score Donut Chart", "Text-based AI analysis of why traffic is flagged"],
+      "layout": "Side-by-side or stacked widgets next to the Heatmap."
+    },
+    {
+      "name": "Behavioral Intelligence & Simulation",
+      "features": ["Baseline vs Spike line charts", "Buttons to trigger simulated attacks (DDoS, Ransomware)"],
+      "layout": "Bottom grid row spanning full width or split columns."
+    },
+    {
+      "name": "AI Security Copilot",
+      "features": ["Chat interface for natural language querying"],
+      "layout": "Fixed floating widget or a dedicated collapsible right sidebar."
+    }
+  ],
+  "icons_library": "@phosphor-icons/react",
+  "instructions_to_main_agent": [
+    "Install JetBrains Mono and IBM Plex Sans via Google Fonts in index.html.",
+    "Install @phosphor-icons/react, recharts, framer-motion, lucide-react.",
+    "Prioritize a 'Control Room' grid layout: tight gaps (gap-4 or gap-0 with border-collapse styling).",
+    "Ensure dark mode is strictly enforced. Do not use generic tailwind grays (like bg-gray-900), use deep blacks (#050505) and custom border colors (#1A1A1A).",
+    "Keep gradients to an absolute minimum to respect the 'not too flashy' user request. Use 1px sharp borders and flat surfaces instead of glows.",
+    "Use JetBrains Mono for all numeric data, IPs, and metrics.",
+    "Add 'data-testid' to all interactive and key informational elements."
+  ]
+}
